@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Brand palette – raw L C H values */
+    --brand-green: 0.31 0.082 148;
+    --brand-green-dark: 0.22 0.065 148;
+    --brand-maroon: 0.28 0.108 22;
+    --brand-crimson: 0.47 0.175 24;
+    --brand-gold: 0.73 0.148 68;
+    --brand-gold-light: 0.88 0.1 80;
+
+    /* Semantic tokens */
+    --background: 1 0 0;
+    --foreground: 0.18 0.01 25;
+    --card: 0.99 0 0;
+    --card-foreground: 0.18 0.01 25;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.01 25;
+    --primary: 0.28 0.108 22;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.95 0.01 68;
+    --secondary-foreground: 0.18 0.01 25;
+    --muted: 0.96 0 0;
+    --muted-foreground: 0.5 0.01 25;
+    --accent: 0.73 0.148 68;
+    --accent-foreground: 0.18 0.01 25;
+    --destructive: 0.577 0.245 27;
+    --destructive-foreground: 1 0 0;
+    --border: 0.91 0.01 25;
+    --input: 0.91 0.01 25;
+    --ring: 0.28 0.108 22;
+    --chart-1: 0.646 0.222 41;
+    --chart-2: 0.6 0.118 184;
+    --chart-3: 0.398 0.07 227;
+    --chart-4: 0.828 0.189 84;
+    --chart-5: 0.769 0.188 70;
+    --sidebar: 0.31 0.082 148;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.73 0.148 68;
+    --sidebar-primary-foreground: 0.18 0.01 25;
+    --sidebar-accent: 0.25 0.065 148;
+    --sidebar-accent-foreground: 1 0 0;
+    --sidebar-border: 0.4 0.05 148;
+    --sidebar-ring: 0.73 0.148 68;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", system-ui, sans-serif;
+  }
+}
+
+/* Fade-in-up animation for scroll reveal */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+/* Menu card enter animation — used for dynamically rendered cards
+   so they don't depend on the one-time IntersectionObserver setup */
+@keyframes menuCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-card-enter {
+  animation: menuCardEnter 0.4s ease-out both;
+}
