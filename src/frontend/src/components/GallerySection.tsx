@@ -1,3 +1,5 @@
+import AnimatedHeading from "@/components/AnimatedHeading";
+
 const galleryImages = [
   {
     src: "/assets/generated/chicken-biryani.dim_600x400.jpg",
@@ -44,12 +46,14 @@ export default function GallerySection() {
           >
             Visual Feast
           </p>
-          <h2
+          <AnimatedHeading
+            tag="h2"
             className="font-display text-4xl lg:text-5xl font-bold mb-4"
             style={{ color: "oklch(var(--brand-maroon))" }}
+            delay={0.05}
           >
             Our Gallery
-          </h2>
+          </AnimatedHeading>
           <div
             className="w-16 h-1 rounded mx-auto"
             style={{ backgroundColor: "oklch(var(--brand-gold))" }}

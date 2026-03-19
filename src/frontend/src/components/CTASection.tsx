@@ -1,3 +1,4 @@
+import AnimatedHeading from "@/components/AnimatedHeading";
 import { MessageCircle, Navigation } from "lucide-react";
 
 export default function CTASection() {
@@ -14,11 +15,13 @@ export default function CTASection() {
           >
             Don't Wait
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
-            Visit Us Today or Order Your
-            <br className="hidden sm:block" />
-            Favorite Meal Now
-          </h2>
+          <AnimatedHeading
+            tag="h2"
+            className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight"
+            delay={0}
+          >
+            Visit Us Today or Order Your Favorite Meal Now
+          </AnimatedHeading>
           <p className="text-white/70 text-base mb-10 max-w-lg mx-auto">
             Open every day from 12:30 PM. Come dine with us or get a hot meal
             delivered via WhatsApp order.

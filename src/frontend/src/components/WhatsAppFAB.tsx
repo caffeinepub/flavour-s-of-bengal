@@ -4,15 +4,15 @@ export default function WhatsAppFAB() {
       href="https://wa.me/918944835266"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-110 active:scale-95"
+      className="fixed bottom-24 right-5 z-40 w-12 h-12 rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-110 active:scale-95"
       style={{ backgroundColor: "#25D366" }}
       aria-label="Chat on WhatsApp"
       data-ocid="whatsapp.primary_button"
     >
       <span className="sr-only">Chat on WhatsApp</span>
       <svg
-        width="28"
-        height="28"
+        width="24"
+        height="24"
         viewBox="0 0 24 24"
         fill="white"
         xmlns="http://www.w3.org/2000/svg"

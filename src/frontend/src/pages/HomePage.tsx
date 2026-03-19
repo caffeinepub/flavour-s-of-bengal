@@ -4,9 +4,9 @@ import CTASection from "../components/CTASection";
 import ContactSection from "../components/ContactSection";
 import Footer from "../components/Footer";
 import GallerySection from "../components/GallerySection";
+import GetDistanceSection from "../components/GetDistanceSection";
 import HeroSection from "../components/HeroSection";
 import HighlightsSection from "../components/HighlightsSection";
-import MenuSection from "../components/MenuSection";
 import Navbar from "../components/Navbar";
 import OrderSection from "../components/OrderSection";
 import WhatsAppFAB from "../components/WhatsAppFAB";
@@ -44,7 +44,6 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <AboutSection />
-        <MenuSection />
         <OrderSection
           cart={cart}
           addItem={addItem}
@@ -56,6 +55,7 @@ export default function HomePage() {
         <HighlightsSection />
         <GallerySection />
         <ContactSection />
+        <GetDistanceSection />
         <CTASection />
       </main>
       <Footer />

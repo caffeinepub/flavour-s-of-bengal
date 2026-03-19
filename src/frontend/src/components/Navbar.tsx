@@ -6,10 +6,10 @@ const WHATSAPP = "https://wa.me/918944835266";
 const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Menu", href: "#menu" },
-  { label: "Order", href: "#order" },
+  { label: "Menu & Order", href: "#menu" },
   { label: "Gallery", href: "#gallery" },
   { label: "Contact", href: "#contact" },
+  { label: "Get Distance", href: "#getdistance" },
 ];
 
 export default function Navbar() {
@@ -61,7 +61,7 @@ export default function Navbar() {
           </button>
 
           <nav
-            className="hidden lg:flex items-center gap-8"
+            className="hidden lg:flex items-center gap-6"
             aria-label="Main navigation"
           >
             {navLinks.map((link) => (
@@ -72,14 +72,24 @@ export default function Navbar() {
                 className="text-sm font-medium transition-colors hover:opacity-80"
                 style={{
                   color:
-                    link.label === "Order"
+                    link.label === "Menu & Order"
                       ? "oklch(var(--brand-gold))"
-                      : "oklch(var(--brand-gold-light) / 0.9)",
-                  fontWeight: link.label === "Order" ? 700 : undefined,
+                      : link.label === "Get Distance"
+                        ? "oklch(0.85 0.12 80)"
+                        : "oklch(var(--brand-gold-light) / 0.9)",
+                  fontWeight:
+                    link.label === "Menu & Order" ||
+                    link.label === "Get Distance"
+                      ? 700
+                      : undefined,
                 }}
                 data-ocid="nav.link"
               >
-                {link.label === "Order" ? "🛒 Order" : link.label}
+                {link.label === "Menu & Order"
+                  ? "🛒 Menu & Order"
+                  : link.label === "Get Distance"
+                    ? "📍 Get Distance"
+                    : link.label}
               </button>
             ))}
           </nav>
@@ -144,7 +154,11 @@ export default function Navbar() {
                 }}
                 data-ocid="nav.link"
               >
-                {link.label === "Order" ? "🛒 Order" : link.label}
+                {link.label === "Menu & Order"
+                  ? "🛒 Menu & Order"
+                  : link.label === "Get Distance"
+                    ? "📍 Get Distance"
+                    : link.label}
               </button>
             ))}
             <a

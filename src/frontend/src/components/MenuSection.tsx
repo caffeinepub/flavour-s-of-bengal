@@ -197,9 +197,10 @@ function MenuCard({ item, index }: { item: MenuItem; index: number }) {
 
   return (
     <div
-      className="menu-card-enter rounded-xl overflow-hidden shadow-sm border transition-shadow hover:shadow-md flex flex-col"
+      className="menu-card-enter rounded-xl overflow-hidden border transition-all hover:shadow-lg flex flex-col group"
       style={{
         borderColor: "oklch(var(--border))",
+        boxShadow: "0 2px 8px oklch(0 0 0 / 0.08)",
         animationDelay: `${index * 60}ms`,
       }}
       data-ocid={`menu.item.${index + 1}`}
@@ -210,7 +211,8 @@ function MenuCard({ item, index }: { item: MenuItem; index: number }) {
           <img
             src={dishImage}
             alt={item.name}
-            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108"
+            style={{ transform: "scale(1)" }}
             loading="lazy"
           />
           <div
@@ -308,7 +310,6 @@ export default function MenuSection() {
 
   const [activeTab, setActiveTab] = useState("Biryani");
 
-  // When categories list changes (e.g. backend data loads), ensure activeTab is valid
   useEffect(() => {
     if (categories.length > 0) {
       setActiveTab((prev) =>
@@ -324,11 +325,11 @@ export default function MenuSection() {
   return (
     <section
       id="menu"
-      className="py-20 lg:py-28"
+      className="py-16 lg:py-24"
       style={{ backgroundColor: "oklch(0.98 0 0)" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 reveal">
+        <div className="text-center mb-10 reveal">
           <p
             className="text-xs tracking-[0.3em] uppercase font-semibold mb-3"
             style={{ color: "oklch(var(--brand-gold))" }}
@@ -347,7 +348,7 @@ export default function MenuSection() {
           />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-10 reveal">
+        <div className="flex flex-wrap justify-center gap-2 mb-8 reveal">
           {(catsLoading ? STATIC_CATEGORIES : categories).map((cat) => (
             <button
               type="button"
@@ -359,6 +360,7 @@ export default function MenuSection() {
                   ? {
                       backgroundColor: "oklch(var(--brand-maroon))",
                       color: "#ffffff",
+                      boxShadow: "0 2px 12px oklch(var(--brand-maroon) / 0.35)",
                     }
                   : {
                       backgroundColor: "#ffffff",

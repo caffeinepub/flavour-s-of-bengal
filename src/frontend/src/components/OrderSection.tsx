@@ -208,19 +208,16 @@ function buildWhatsAppMessage(
   locationText: string,
 ): string {
   const lines = [
-    "🍽️ *New Order — Flavour's Of Bengal*",
+    "Hi, I want to order:",
     "",
-    "*Order Details:*",
     ...cart.map(
       (item) =>
-        `• ${item.name} x${item.quantity} — ₹${item.price * item.quantity}`,
+        `${item.quantity}x ${item.name} – ₹${item.price * item.quantity}`,
     ),
     "",
-    `*Subtotal: ₹${subtotal}*`,
+    `Total: ₹${subtotal}`,
     "",
     locationText,
-    "",
-    "Please confirm this order. Thank you! 🙏",
   ];
   return lines.join("\n");
 }
@@ -286,50 +283,55 @@ export default function OrderSection({
         (pos) => {
           setLocationStatus("done");
           const { latitude, longitude } = pos.coords;
-          const locationText = `📍 *Customer Location:* https://maps.google.com/?q=${latitude},${longitude}`;
+          const locationText = `📍 My location: https://maps.google.com/?q=${latitude},${longitude}`;
           sendOrder(locationText);
         },
         () => {
           setLocationStatus("denied");
-          sendOrder("📍 *Customer Location:* Not shared");
+          sendOrder("📍 Location: Not shared");
         },
         { timeout: 8000 },
       );
     } else {
-      sendOrder("📍 *Customer Location:* Not available");
+      sendOrder("📍 Location: Not available");
     }
   };
 
+  const totalItems = cart.reduce((s, c) => s + c.quantity, 0);
+
   return (
     <section
-      id="order"
-      className="py-20 lg:py-28"
+      id="menu"
+      className="py-16 lg:py-24"
       style={{ backgroundColor: "oklch(0.97 0.008 40)" }}
     >
+      {/* Hidden anchor so #order links also scroll here */}
+      <span id="order" style={{ position: "absolute", top: 0 }} />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12 reveal">
+        <div className="text-center mb-10 reveal">
           <p
             className="text-xs tracking-[0.3em] uppercase font-semibold mb-3"
             style={{ color: "oklch(var(--brand-gold))" }}
           >
-            Order Online
+            Browse &amp; Order
           </p>
           <h2
             className="font-display text-4xl lg:text-5xl font-bold mb-4"
             style={{ color: "oklch(var(--brand-maroon))" }}
           >
-            Place Your Order
+            Our Menu
           </h2>
           <div
             className="w-16 h-1 rounded mx-auto"
             style={{ backgroundColor: "oklch(var(--brand-gold))" }}
           />
           <p
-            className="mt-4 text-sm"
+            className="mt-3 text-sm"
             style={{ color: "oklch(var(--muted-foreground))" }}
           >
-            Select your items and we'll send your order directly to our WhatsApp
+            Pick your favourites and place your order directly via WhatsApp
           </p>
         </div>
 
@@ -349,6 +351,8 @@ export default function OrderSection({
                       ? {
                           backgroundColor: "oklch(var(--brand-maroon))",
                           color: "#fff",
+                          boxShadow:
+                            "0 2px 12px oklch(var(--brand-maroon) / 0.35)",
                         }
                       : {
                           backgroundColor: "#fff",
@@ -370,15 +374,18 @@ export default function OrderSection({
                 return (
                   <div
                     key={item.id.toString()}
-                    className="bg-white rounded-xl overflow-hidden shadow-sm border flex flex-col"
-                    style={{ borderColor: "oklch(var(--border))" }}
+                    className="bg-white rounded-xl overflow-hidden border flex flex-col group"
+                    style={{
+                      borderColor: "oklch(var(--border))",
+                      boxShadow: "0 2px 10px oklch(0 0 0 / 0.07)",
+                    }}
                   >
                     {image && (
                       <div className="aspect-[16/9] overflow-hidden">
                         <img
                           src={image}
                           alt={item.name}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
                         />
                       </div>
@@ -387,7 +394,7 @@ export default function OrderSection({
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <h4
-                            className="font-semibold text-sm"
+                            className="font-semibold text-sm leading-snug"
                             style={{ color: "oklch(var(--foreground))" }}
                           >
                             {item.name}
@@ -427,61 +434,73 @@ export default function OrderSection({
                         </span>
                       </div>
 
-                      {/* Add / Quantity control */}
+                      {/* Quantity control — always visible */}
                       <div className="mt-auto pt-2">
-                        {qty === 0 ? (
+                        <div
+                          className="flex items-center justify-between rounded-lg overflow-hidden border transition-all"
+                          style={{
+                            borderColor:
+                              qty > 0
+                                ? "oklch(var(--brand-maroon))"
+                                : "oklch(var(--border))",
+                          }}
+                        >
                           <button
                             type="button"
-                            onClick={() => handleAddItem(item)}
-                            className="w-full py-2 rounded-lg text-sm font-semibold transition-all hover:opacity-90"
+                            onClick={() =>
+                              qty > 0
+                                ? updateQuantity(item.id.toString(), qty - 1)
+                                : undefined
+                            }
+                            disabled={qty === 0}
+                            className="w-10 h-9 text-lg font-bold transition-colors"
+                            style={
+                              qty > 0
+                                ? {
+                                    backgroundColor:
+                                      "oklch(var(--brand-maroon))",
+                                    color: "#fff",
+                                  }
+                                : {
+                                    backgroundColor: "oklch(0.94 0 0)",
+                                    color: "oklch(0.65 0 0)",
+                                    cursor: "not-allowed",
+                                  }
+                            }
+                            aria-label="Decrease quantity"
+                          >
+                            −
+                          </button>
+                          <span
+                            className="flex-1 text-center font-bold text-sm"
+                            style={{
+                              color:
+                                qty > 0
+                                  ? "oklch(var(--brand-maroon))"
+                                  : "oklch(0.55 0 0)",
+                            }}
+                          >
+                            {qty}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (qty === 0) {
+                                handleAddItem(item);
+                              } else {
+                                updateQuantity(item.id.toString(), qty + 1);
+                              }
+                            }}
+                            className="w-10 h-9 text-lg font-bold transition-colors hover:opacity-80"
                             style={{
                               backgroundColor: "oklch(var(--brand-maroon))",
                               color: "#fff",
                             }}
+                            aria-label="Increase quantity"
                           >
-                            + Add
+                            +
                           </button>
-                        ) : (
-                          <div
-                            className="flex items-center justify-between rounded-lg overflow-hidden border"
-                            style={{
-                              borderColor: "oklch(var(--brand-maroon))",
-                            }}
-                          >
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateQuantity(item.id.toString(), qty - 1)
-                              }
-                              className="w-10 h-9 text-lg font-bold transition-colors hover:opacity-80"
-                              style={{
-                                backgroundColor: "oklch(var(--brand-maroon))",
-                                color: "#fff",
-                              }}
-                            >
-                              −
-                            </button>
-                            <span
-                              className="flex-1 text-center font-bold text-sm"
-                              style={{ color: "oklch(var(--brand-maroon))" }}
-                            >
-                              {qty}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateQuantity(item.id.toString(), qty + 1)
-                              }
-                              className="w-10 h-9 text-lg font-bold transition-colors hover:opacity-80"
-                              style={{
-                                backgroundColor: "oklch(var(--brand-maroon))",
-                                color: "#fff",
-                              }}
-                            >
-                              +
-                            </button>
-                          </div>
-                        )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -511,22 +530,28 @@ export default function OrderSection({
                   className="text-xs mt-0.5"
                   style={{ color: "oklch(0.9 0.02 22)" }}
                 >
-                  {cart.length === 0
-                    ? "No items added yet"
-                    : `${cart.reduce((s, c) => s + c.quantity, 0)} item(s)`}
+                  {totalItems === 0
+                    ? "Add items to start your order"
+                    : `${totalItems} item${totalItems > 1 ? "s" : ""} selected`}
                 </p>
               </div>
 
-              {/* Items List */}
+              {/* Items List or Empty State */}
               <div className="px-5 py-4 min-h-[120px]">
                 {cart.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-24 text-center">
-                    <span className="text-3xl mb-2">🛒</span>
+                  <div className="flex flex-col items-center justify-center py-6 text-center gap-2">
+                    <span className="text-3xl">🛒</span>
                     <p
-                      className="text-sm"
+                      className="text-sm font-medium"
+                      style={{ color: "oklch(var(--foreground))" }}
+                    >
+                      Add items to start your order
+                    </p>
+                    <p
+                      className="text-xs"
                       style={{ color: "oklch(var(--muted-foreground))" }}
                     >
-                      Add items from the menu
+                      Total: ₹0
                     </p>
                   </div>
                 ) : (
@@ -650,13 +675,18 @@ export default function OrderSection({
                   type="button"
                   onClick={handlePlaceOrder}
                   disabled={cart.length === 0 || placing}
-                  className="w-full py-3.5 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-3.5 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2"
                   style={
                     cart.length > 0 && !placing
-                      ? { backgroundColor: "#25D366", color: "#fff" }
+                      ? {
+                          backgroundColor: "#25D366",
+                          color: "#fff",
+                          boxShadow: "0 4px 14px rgba(37,211,102,0.35)",
+                        }
                       : {
-                          backgroundColor: "oklch(0.85 0 0)",
-                          color: "oklch(0.5 0 0)",
+                          backgroundColor: "oklch(0.88 0 0)",
+                          color: "oklch(0.55 0 0)",
+                          cursor: "not-allowed",
                         }
                   }
                 >
@@ -678,7 +708,9 @@ export default function OrderSection({
                       >
                         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                       </svg>
-                      Place Order via WhatsApp
+                      {cart.length === 0
+                        ? "Add items to order"
+                        : "Place Order via WhatsApp"}
                     </>
                   )}
                 </button>

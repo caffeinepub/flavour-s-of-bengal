@@ -1,6 +1,50 @@
+import AnimatedHeading from "@/components/AnimatedHeading";
 import { Award, Heart, Leaf } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+function useCountUp(target: number, duration = 1800) {
+  const [count, setCount] = useState(0);
+  const [triggered, setTriggered] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !triggered) {
+          setTriggered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [triggered]);
+
+  useEffect(() => {
+    if (!triggered) return;
+    const start = performance.now();
+    let raf: number;
+    const step = (now: number) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease-out cubic
+      const eased = 1 - (1 - progress) ** 3;
+      setCount(Math.round(eased * target));
+      if (progress < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [triggered, target, duration]);
+
+  return { count, ref };
+}
 
 export default function AboutSection() {
+  const { count, ref: counterRef } = useCountUp(10);
+
   return (
     <section id="about" className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,14 +57,14 @@ export default function AboutSection() {
             >
               Our Story
             </p>
-            <h2
+            <AnimatedHeading
+              tag="h2"
               className="font-display text-4xl lg:text-5xl font-bold mb-6 leading-tight"
               style={{ color: "oklch(var(--brand-maroon))" }}
+              delay={0.1}
             >
-              A Journey into
-              <br />
-              Bengali Traditions
-            </h2>
+              A Journey into Bengali Traditions
+            </AnimatedHeading>
             <div
               className="w-16 h-1 rounded mb-8"
               style={{ backgroundColor: "oklch(var(--brand-gold))" }}
@@ -88,15 +132,18 @@ export default function AboutSection() {
                 </div>
               </div>
 
-              {/* Accent card */}
+              {/* Accent card with animated counter */}
               <div
+                ref={counterRef}
                 className="absolute -bottom-6 -left-6 rounded-xl px-6 py-4 shadow-xl"
                 style={{
                   backgroundColor: "oklch(var(--brand-gold))",
                   color: "oklch(var(--brand-green-dark))",
                 }}
               >
-                <p className="font-display text-2xl font-bold">10+</p>
+                <p className="font-display text-2xl font-bold tabular-nums">
+                  {count}+
+                </p>
                 <p className="text-xs font-semibold uppercase tracking-wide">
                   Years Serving
                 </p>
